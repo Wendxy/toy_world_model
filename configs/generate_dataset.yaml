@@ -1,0 +1,21 @@
+output_dir: data/block_push_v1
+source_name: scripted
+num_trajectories: 1000
+split_counts:
+  train: 800
+  val: 100
+  test: 100
+seed: 7
+env:
+  image_size: 64
+  world_size: 1.0
+  min_blocks: 2
+  max_blocks: 4
+  max_steps: 30
+  substeps_per_action: 8
+  action_dt: 0.0166666667
+  friction: 0.85
+  linear_damping: 0.92
+  angular_damping: 0.90
+  agent_radius: 0.045
+  agent_speed: 1.15

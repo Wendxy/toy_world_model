@@ -1,0 +1,31 @@
+data_root: data/block_push_v1
+split: train
+source_name: human
+record_on_start: false
+save_on_quit: true
+save_gif_preview: true
+gif_frame_duration_ms:
+gif_filename: preview.gif
+predict_checkpoint: outputs/world_model_mvp/checkpoints/world_model_final.pt
+predict_device:
+prediction_horizon: 5
+prediction_mode: rollout
+step_mode: discrete
+auto_reset: true
+fps: 12
+scale: 8
+seed: 101
+window_title: ToyBlockWorld Interactive
+env:
+  image_size: 64
+  world_size: 1.0
+  min_blocks: 2
+  max_blocks: 4
+  max_steps: 30
+  substeps_per_action: 8
+  action_dt: 0.0166666667
+  friction: 0.85
+  linear_damping: 0.92
+  angular_damping: 0.90
+  agent_radius: 0.045
+  agent_speed: 1.15

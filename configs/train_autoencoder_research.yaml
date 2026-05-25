@@ -1,0 +1,17 @@
+data_root: data/block_push_v1
+output_dir: outputs
+run_name: autoencoder_research
+model_name: research
+latent_dim: 128
+hidden_dim: 256
+seed: 7
+device:
+batch_size: 32
+num_epochs: 40
+learning_rate: 0.0003
+image_loss_base_weight: 1.0
+image_loss_foreground_weight: 20.0
+image_loss_background_weight: 0.1
+image_loss_foreground_threshold: 0.06
+beta_kl: 0.001
+kl_warmup_epochs: 20

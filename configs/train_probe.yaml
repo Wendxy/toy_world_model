@@ -1,0 +1,7 @@
+data_root: data/block_push_v1
+output_dir: outputs
+run_name: probe_mvp
+checkpoint_path: outputs/world_model_mvp/checkpoints/world_model_final.pt
+seed: 7
+device:
+include_velocity: false

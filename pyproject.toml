@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "toy-world-model"
+version = "0.1.0"
+description = "ToyBlockWorld latent world-model research pipeline."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24,<2",
+  "pillow>=10",
+  "pygame>=2.5",
+  "pymunk>=6.6",
+  "pyyaml>=6.0",
+  "scikit-learn>=1.4",
+  "torch>=2.2",
+  "tqdm>=4.66",
+]
+
+[project.scripts]
+generate_dataset = "toy_world_model.cli.generate_dataset:main"
+train_autoencoder = "toy_world_model.cli.train_autoencoder:main"
+train_world_model = "toy_world_model.cli.train_world_model:main"
+train_probe = "toy_world_model.cli.train_probe:main"
+eval_world_model = "toy_world_model.cli.eval_world_model:main"
+play_toyblockworld = "toy_world_model.cli.play_toyblockworld:main"
+
+[tool.setuptools.packages.find]
+include = ["toy_world_model*"]

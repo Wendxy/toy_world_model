@@ -1,0 +1,47 @@
+data_root: data/block_push_v1
+output_dir: outputs
+run_name: world_model_research
+model_name: research
+latent_dim: 128
+hidden_dim: 256
+seed: 7
+device:
+batch_size: 64
+autoencoder_checkpoint: outputs/autoencoder_research/checkpoints/autoencoder_best.pt
+image_loss_base_weight: 1.0
+image_loss_foreground_weight: 20.0
+image_loss_background_weight: 0.1
+image_loss_foreground_threshold: 0.06
+stages:
+  - name: dynamics
+    epochs: 5
+    sequence_length: 1
+    freeze_autoencoder: true
+    learning_rate: 0.0003
+    lambda_recon: 0.0
+    lambda_pred: 1.0
+    lambda_latent: 0.25
+    lambda_rollout: 0.0
+    lambda_kl: 0.001
+  - name: joint
+    epochs: 5
+    sequence_length: 3
+    freeze_autoencoder: false
+    learning_rate: 0.0003
+    lambda_recon: 1.0
+    lambda_pred: 1.0
+    lambda_latent: 0.25
+    lambda_rollout: 0.5
+    lambda_kl: 0.001
+    gamma: 0.9
+  - name: rollout
+    epochs: 5
+    sequence_length: 5
+    freeze_autoencoder: false
+    learning_rate: 0.0002
+    lambda_recon: 0.5
+    lambda_pred: 1.0
+    lambda_latent: 0.25
+    lambda_rollout: 0.5
+    lambda_kl: 0.001
+    gamma: 0.9

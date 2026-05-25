@@ -1,0 +1,20 @@
+data_root: data/block_push_v1
+output_dir: outputs
+run_name: autoencoder_mvp_overfit
+model_name: mvp
+latent_dim: 128
+hidden_dim: 384
+seed: 7
+device:
+batch_size: 4
+num_epochs: 300
+learning_rate: 0.001
+image_loss_base_weight: 1.0
+image_loss_foreground_weight: 20.0
+image_loss_background_weight: 0.1
+image_loss_foreground_threshold: 0.06
+beta_kl: 0.001
+kl_warmup_epochs: 20
+overfit_num_samples: 8
+overfit_use_train_for_val: true
+save_reconstructions_every_epoch: true
